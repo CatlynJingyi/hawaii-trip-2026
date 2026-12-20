@@ -740,6 +740,8 @@ packingLegacy.forEach((group,g)=>group.forEach((id,i)=>{
 }));
 if(migrated)try{localStorage.setItem(packKey,JSON.stringify(packState))}catch(e){}
 const packList=document.getElementById('packList');
+let packSelected=0;
+const packOrder=[0,4,1,2,3,5],packLabels=['证件订单','上身保暖','下身鞋袜','电子网络','洗护个人','户外随身'];
 function packUpdate(){
  let n=packIds.filter(id=>packState[id]).length;
  document.getElementById('packCount').textContent=n+' / '+packIds.length;
