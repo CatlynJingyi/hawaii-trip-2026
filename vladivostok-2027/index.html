@@ -997,6 +997,9 @@ function drawNamedPin(p,color,num,chosen){
 }
 function drawPlaceLabels(items){
  let [w,h]=size(),used=items.map(v=>[v.x-14,v.y-14,28,28]);
+ // Keep labels clear of zoom controls, the legend and the off-map airport link.
+ used.push([w-56,0,56,145],[0,h-68,165,68]);
+ if(!allRoutes&&!foodMode&&(day===0||day===2))used.push([0,0,180,38]);
  function overlap(a,b){return a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1]}
  for(let v of items.sort((a,b)=>Number(!!a.food)-Number(!!b.food)||Number(b.chosen)-Number(a.chosen))){
   let width=Math.min(w-12,Math.max(48,[...v.p.n].reduce((a,c)=>a+(c.charCodeAt(0)>255?12:7),14))),height=23;
@@ -1032,7 +1035,7 @@ renderMap=function(){
   let item=drawNamedPin(p,color,id==='hotel'?'住':index>=0?String(index+1):'•',selected===id);if(item)items.push(item)});
  drawPlaceLabels(items.concat(foodMode?foodLabels:[]));
  let inset=document.getElementById('mapRemoteStop');
- if(inset)inset.hidden=allRoutes||!(day===0||day===2);
+ if(inset)inset.hidden=allRoutes||foodMode||!(day===0||day===2);
  document.getElementById('legend').innerHTML=(allRoutes?days.map(d=>'<span style="color:'+d.color+'">━ '+d.name+'</span>').join(' · '):'<b style="color:'+days[day].color+'">━ '+days[day].name+' 行程</b>')+' · 住处<br>实线为路网估算，虚线为示意';
 };
 foodPins=function(){
