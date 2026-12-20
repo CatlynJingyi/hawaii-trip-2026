@@ -237,6 +237,19 @@ body{background:#e9f0f6;color:var(--ink)}
 }
 @media(max-width:360px){.guide-nav button{font-size:10px}.split-layout{grid-template-columns:74px minmax(0,1fr)}.app-map-layout{grid-template-columns:62px minmax(0,1fr)}}
 </style>
+<style id="v4-details">
+.entry-note{background:#e8f2f8;border:1px solid #c7dce8;border-radius:12px;padding:12px;margin:12px 0;font-size:13px;color:#38566c}
+.entry-note p{margin:5px 0}.entry-note a{font-size:12px}
+.layer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.layer-list article,.outfit-step{background:#f8fbff;border:1px solid #cbdce8;border-radius:13px;padding:12px}
+.layer-list article>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.layer-list strong{color:#315f7e;font-size:14px}.layer-list span{display:inline-block;background:#e3eff7;color:#345b75;border-radius:8px;padding:3px 7px;font-size:12px;margin:5px 0}
+.layer-list p,.outfit-step p{font-size:14px;color:#456276}
+.outfit-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.outfit-step h3{font-size:18px;margin:4px 0}
+.secondary-section .action-btn{justify-self:start}
+@media(max-width:850px){.outfit-cards,.layer-list{grid-template-columns:1fr}.layer-list article{padding:11px}.outfit-cards{gap:7px}}
+</style>
 </head><body>
 <header><div><div class="sub">VLADIVOSTOK · WINTER 2027</div><h1>海参崴 · 冬日旅行地图</h1><div class="sub">1月1日–3日 · 4人 · 赤道酒店出发</div></div><svg class="winter-art" viewBox="0 0 520 112" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#a1c7d7" stop-opacity=".65"/><stop offset="1" stop-color="#52768d" stop-opacity=".15"/></linearGradient></defs>
@@ -277,47 +290,31 @@ body{background:#e9f0f6;color:var(--ink)}
       </label>
       <label><input id="islandTransfer" type="checkbox" checked> 俄罗斯岛交通自付</label>
       <label><input id="extraBreakfast" type="checkbox"> 早餐也需自费</label>
-      <label><input id="cashOnly" type="checkbox" checked> 主要靠现金支付</label>
+      <label>现金参考额（人民币）<input id="cashCny" type="number" min="0" max="100000" step="100" value="1000"></label><label>现金口径 <select id="cashScope"><option value="group">四人合计</option><option value="person">每人</option></select></label>
       <label>额外餐饮预算（四人 ₽）<input id="extraFood" type="number" min="0" max="100000" step="500" value="0"></label>
     </div>
     <div id="budgetResult" aria-live="polite"></div>
-    <p class="prep-note">换算使用 2026-12-19 参考汇率 1 元 ≈ 12.37 ₽。实际换汇以柜台报价为准。车费为规划区间，节假日和天气会影响报价。</p>
+    <p class="prep-note">换算使用 2026-12-20 参考汇率 1 元 ≈ 12.4 ₽。实际换汇以柜台报价为准。车费为规划区间，节假日和天气会影响报价。</p>
     <details class="packing-sources"><summary>预算依据与现金提醒</summary>
       <p>机场车费参考 ANA 的约 1,500–2,000 ₽，本表放宽至单程 1,500–2,500 ₽。市区、灯塔和岛上车费均为规划估算，出发前在 Yandex Go 查看实时报价。</p>
       <p>市区假设 5 次短途车程，灯塔往返 2 次，岛上往返 2 次。岛上活动若含接送，可取消勾选。四人带行李时确认车型空间。</p>
-      <p>小红书转载游记提醒部分小店需要现金，备好 100、500、1,000 ₽ 等小面额。不要把未经验证的银行卡或扫码当作唯一支付方式。</p>
-      <p><a href="https://www.ana.co.jp/en/jp/guide/prepare/airport-guide/international/vvo.html" target="_blank" rel="noopener">ANA 机场交通参考 ↗</a> · <a href="https://post.smzdm.com/p/al46ez40/" target="_blank" rel="noopener">小红书转载旅行经验 ↗</a> · <a href="https://post.smzdm.com/p/amorgw0z/" target="_blank" rel="noopener">小额卢布经验 ↗</a> · <a href="https://currencyapi.com/central-bank-exchange-rates/cbr" target="_blank" rel="noopener">汇率来源 ↗</a></p>
+      <p>部分小店可能需要现金，备好 100、500、1,000 ₽ 等小面额。现金参考额可在上方调整。</p>
+      <p><a href="https://www.ana.co.jp/en/jp/guide/prepare/airport-guide/international/vvo.html" target="_blank" rel="noopener">ANA 机场交通参考 ↗</a> · <a href="https://post.smzdm.com/p/al46ez40/" target="_blank" rel="noopener">小红书转载旅行经验 ↗</a> · <a href="https://post.smzdm.com/p/amorgw0z/" target="_blank" rel="noopener">小额卢布经验 ↗</a> · <a href="https://www.quarker.net/cny-rub/" target="_blank" rel="noopener">汇率来源 ↗</a></p>
     </details>
   </div>
 </details></div>
 </section>
 <section class="app-page" id="outfitView" aria-label="穿搭推荐" hidden>
- <div class="page-heading"><span class="page-kicker">WINTER STYLE</span><h2>四人冬季穿搭</h2><p>共用 20 寸箱 · 用配饰改变每天的照片</p></div>
+ <div class="page-heading"><span class="page-kicker">WINTER LAYERS</span><h2>三天冬季穿搭</h2><p>每人一个 20 寸行李箱 · 以下数量均为每人合计，含穿在身上的衣物</p></div>
+ <div class="info-note"><b>户外约 −20°C 或更冷</b><p>贴身排汗层 + 保暖中层 + 防风外层。根据风速、活动量和个人体感增减，海边风大时及时进室内暖身。</p></div>
+ <h3 class="style-heading">直接照着打包</h3>
+ <div class="layer-list">
+ <article><div><b>羽绒服</b><strong>1 件</strong></div><span>穿着出发</span><p>防风、有帽、盖住腰臀。三天共用。</p></article><article><div><b>毛衣 / 抓绒</b><strong>2 件</strong></div><span>穿 1 · 箱里 1</span><p>厚毛衣或抓绒作中层，室内可脱。</p></article><article><div><b>保暖内衣上衣</b><strong>3 件</strong></div><span>穿 1 · 箱里 2</span><p>贴身排汗，每天换干的。</p></article><article><div><b>加厚保暖打底裤</b><strong>2 条</strong></div><span>穿 1 · 箱里 1</span><p>轮换晾干。容易出汗可加 1 条。</p></article><article><div><b>防风保暖外裤</b><strong>1 条</strong></div><span>穿着出发</span><p>能罩住打底裤，活动不紧绷。</p></article><article><div><b>内衣裤与厚袜</b><strong>各 4 套 / 双</strong></div><span>穿 1 · 箱里 3</span><p>每天换洗，各留 1 套 / 双备用。</p></article><article><div><b>保暖防滑靴</b><strong>1 双</strong></div><span>穿着出发</span><p>防水、抓地，穿厚袜后脚趾能活动。</p></article><article><div><b>帽子、围巾、手套</b><strong>各 1 件 / 双</strong></div><span>戴着出发</span><p>护耳帽、防风围巾、保暖手套。</p></article><article><div><b>拍照配饰</b><strong>按需 1–2 件</strong></div><span>箱里备用</span><p>额外选 1 条围巾或 1 顶帽子，也可带小发夹。</p></article>
+ </div>
+ <h3 class="style-heading">三天怎么换</h3>
  <div id="outfitCards" class="outfit-cards"></div>
- <details class="prep-box app-box" open>
-  <summary><span class="prep-kicker">STYLE</span><strong>四人冬季拍照穿搭</strong><span class="prep-hint">共用 20 寸箱</span></summary>
-  <div class="prep-content">
-    <p>按四人共用一个 20 寸箱规划。每人穿着最厚的羽绒服、靴子和一套保暖层出发，箱里放换洗薄层与配饰。颜色按现有衣服替换即可。</p>
-    <h3 class="style-heading">四人配色参考</h3>
-    <div class="style-table-wrap"><table class="style-table">
-      <thead><tr><th>成员</th><th>第 1 天</th><th>第 2 天</th><th>第 3 天</th></tr></thead>
-      <tbody>
-        <tr><th>A · 浅色外套</th><td><i style="--sw:#a44351"></i>酒红围巾</td><td><i style="--sw:#748da7"></i>灰蓝围巾</td><td><i style="--sw:#e5d2b5"></i>米色发夹</td></tr>
-        <tr><th>B · 深色外套</th><td><i style="--sw:#d9c4a5"></i>驼色帽</td><td><i style="--sw:#e7e1d5"></i>浅色围巾</td><td><i style="--sw:#a44351"></i>酒红色包挂</td></tr>
-        <tr><th>C · 灰色外套</th><td><i style="--sw:#e7e1d5"></i>奶白围巾</td><td><i style="--sw:#405d80"></i>藏蓝配饰</td><td><i style="--sw:#b79a7a"></i>驼色发夹</td></tr>
-        <tr><th>D · 棕色外套</th><td><i style="--sw:#b79a7a"></i>焦糖围巾</td><td><i style="--sw:#748da7"></i>灰蓝帽</td><td><i style="--sw:#e7e1d5"></i>浅色发夹</td></tr>
-      </tbody>
-    </table></div>
-    <h3 class="style-heading">行李分配 · 四人合计</h3>
-    <div class="luggage-grid">
-      <div><b>穿在身上</b><p>羽绒服、保暖内衣、抓绒中层、防风裤、保暖靴各 4 件 / 双。帽、围巾、手套各 4 套。</p></div>
-      <div><b>放进箱里</b><p>薄保暖上衣 4 件、备用保暖裤 4 条、内衣裤 8 套、厚袜 8 双。换洗层装压缩袋。</p></div>
-      <div><b>小配饰袋</b><p>额外围巾 2 条、薄帽 2 顶可按需带。发夹 / 胸针各人 1 小包，备用手套 4 双优先随身。</p></div>
-      <div><b>共用与取舍</b><p>洗护分装、充电器和转换器共用。每人保留一套干燥手套袜子。优先不带第二件羽绒服和第二双靴子。</p></div>
-    </div>
-    <p class="prep-note">箱内空间因箱型和衣物厚度而异。先试装，装不下优先删额外帽围巾。拍照短暂停留，海边始终戴好防风保暖装备。</p>
-  </div>
-</details>
+ <div class="secondary-section"><button class="action-btn" onclick="setGuideView('prep');choosePack(1)">查看上身保暖清单</button><button class="action-btn" onclick="setGuideView('prep');choosePack(2)">查看下身鞋袜清单</button></div>
+ <p class="prep-note">参考 <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html" target="_blank" rel="noopener">CDC 寒冷环境分层穿衣建议 ↗</a>。衣物保暖性能与风寒不同，出发前试穿。</p>
 </section>
 <section class="app-page" id="guideView" aria-label="旅游攻略" hidden>
  <div class="page-heading"><span class="page-kicker">TRAVEL GUIDE</span><h2>景点与旅行攻略</h2><p>先看怎么玩，再打开地图查看位置</p></div>
@@ -580,7 +577,7 @@ const photoKeys=['coffee','borscht','borscht','borscht','seafood','khachapuri','
 foods.forEach((f,i)=>{f.budget=budgets[i];f.photo=photoKeys[i]});
 foods[1].closed=true;
 function budgetText(b,m=1){
- let rub=x=>Math.round(x*m).toLocaleString('zh-CN'),cny=x=>(Math.round(x*m*0.08084*10)/10).toLocaleString('zh-CN',{maximumFractionDigits:1});
+ let rub=x=>Math.round(x*m).toLocaleString('zh-CN'),cny=x=>(Math.round(x*m*0.08065*10)/10).toLocaleString('zh-CN',{maximumFractionDigits:1});
  if(b[0]===0)return '₽0（¥0，含早时）';
  return b[1]==null?'₽'+rub(b[0])+' 起（约 ¥'+cny(b[0])+' 起）':'₽'+rub(b[0])+'–'+rub(b[1])+'（约 ¥'+cny(b[0])+'–'+cny(b[1])+'）'
 }
@@ -631,7 +628,7 @@ renderSide=function(){
  '<select aria-label="排序" onchange="sortFood=this.value;refreshFoodCards()"><option value="near" '+(sortFood==='near'?'selected':'')+'>离路线最近</option><option value="rating" '+(sortFood==='rating'?'selected':'')+'>评分优先</option></select>'+
  '<select aria-label="范围" onchange="foodFilter=this.value;refreshFoodCards()"><option value="all" '+(foodFilter==='all'?'selected':'')+'>全部日期</option><option value="day" '+(foodFilter==='day'?'selected':'')+'>当天及备选</option></select></div>'+
  '<label class="filter"><input type="checkbox" '+(onlySaved?'checked':'')+' onchange="onlySaved=this.checked;refreshFoodCards()">只看收藏</label></div>'+
- '<p class="foodnote">人民币按 2026-12-19 参考汇率 1 ₽ ≈ ¥0.08084 估算，实际支付以结算汇率为准。<a target="_blank" rel="noopener" href="https://www.bramverweij.com/en/currency/chinese-yuan/">汇率来源</a>。预算估算与公开报价已分别标注。可点 Yandex 查看门店相册。</p><div id="foodCards"></div>';
+ '<p class="foodnote">人民币按 2026-12-20 参考汇率 1 ₽ ≈ ¥0.08065 估算，实际支付以结算汇率为准。<a target="_blank" rel="noopener" href="https://www.quarker.net/cny-rub/">汇率来源</a>。预算估算与公开报价已分别标注。可点 Yandex 查看门店相册。</p><div id="foodCards"></div>';
  refreshFoodCards();
 };
 const originalChooseFood=chooseFood;
@@ -645,75 +642,7 @@ selectFood=function(i){
 </script>
 <script>
 // Quantities are suggestions per person for three days and two nights unless noted.
-const packingDetails=[
- ['证件与订单',[
-  ['passport','护照','1 本','核对有效期及入境要求，随身放。'],
-  ['visa','签证 / 入境许可','1 份','按实际入境方式准备，电子版也离线保存。'],
-  ['id','身份证','1 张','国内往返交通及备用身份证明。'],
-  ['tickets','往返机票 / 车票','各 1 份','保存订单、航班号和乘车地点。'],
-  ['hotel','酒店订单','1 份','保存俄文地址、电话及入住人信息。'],
-  ['activity','演出和活动凭证','按预约','剧院、浮冰活动的确认单及集合定位。'],
-  ['insurance','旅行保险','1 份','核对冬季户外活动保障范围，保存求助电话。'],
-  ['copies','证件与订单备份','电子版 1 套','手机离线保存，纸质复印件可备用。',true],
-  ['cash','卢布现金','按预算','准备小额面钞，打车和部分商店可能需要。'],
-  ['payment','支付卡 / 支付方式','1–2 种','提前核实在俄可用性，分开放。']
- ]],
- ['冬季穿搭 · 上身',[
-  ['down','防风长款羽绒服','1 件','优先挡风、有帽、能盖住腰臀，海边停留更舒服。'],
-  ['base-top','保暖内衣上衣','2 件','贴身排汗，轮换保持干爽。'],
-  ['fleece','抓绒 / 羊毛中层','1–2 件','在户外加一层，进室内可脱。'],
-  ['sweater','日常毛衣 / 内搭','1 件','可与中层共用，减少行李。',true],
-  ['hat','护耳保暖帽','1 顶','能盖住耳朵，最好有防风性。'],
-  ['neck','围巾 / 脖套','1 条','包住颈部，风大时遮住口鼻附近。'],
-  ['mask','防风面罩 / 口罩','1–2 个','海边冷风时保护面部。'],
-  ['gloves','防风保暖手套','1 双','拍照可选触屏款，避免长时间裸手。'],
-  ['gloves-spare','备用手套','1 双','主手套湿了或丢失时替换。',true]
- ]],
- ['冬季穿搭 · 下身与鞋袜',[
-  ['base-bottom','保暖秋裤','2 条','贴身穿，按体感选择厚度。'],
-  ['pants','防风长裤 / 加绒裤','1–2 条','外层挡风，留活动余量。'],
-  ['underwear','换洗内衣裤','3–4 套','按天准备并留一套备用。'],
-  ['boots','防滑防水保暖靴','1 双','鞋底抓地、袜子穿上后脚趾仍能活动。'],
-  ['socks','羊毛 / 厚保暖袜','3–4 双','每天换干袜，备用一双放随身包。'],
-  ['traction','防滑鞋套 / 冰爪','1 双','适配鞋底，结冰路段按说明使用。'],
-  ['slippers','酒店拖鞋','1 双','室内换鞋用。',true],
-  ['sleepwear','睡衣','1 套','酒店有暖气，选舒适透气款。']
- ]],
- ['电子设备与网络',[
-  ['phone','手机','1 部','保存酒店俄文地址和重要订单截图。'],
-  ['sim','漫游 / SIM / eSIM','按需开通','确认手机兼容性、覆盖与验证码接收。'],
-  ['charger','充电器及线材','各 1 套','核对手机、耳机和其他设备接口。'],
-  ['adapter','欧标插头转换器','1–2 个 / 每组','核对酒店插座及设备电压，四人可共享。'],
-  ['powerbank','充电宝','1 个','低温掉电快，贴身保温。乘机前核对航司携带规定。'],
-  ['camera','相机 / 电池 / 存储卡','按需','备用电池防寒，进室内时装袋缓慢回温。',true],
-  ['cables','备用线 / 多口充电器','按需','多人共用可减少插座占用。',true],
-  ['offline','离线地图与翻译包','各 1 套','下载 2GIS 海参崴地图、中文俄语离线包并测试。'],
-  ['apps','叫车和地图 App','各 1 个','测试 Yandex Go 登录，保存酒店与景点俄文名。']
- ]],
- ['洗护与个人用品',[
-  ['brush','牙刷牙膏','1 套','确认酒店是否提供。'],
-  ['wash','洗面奶 / 清洁用品','旅行装 1 套','按需分装洗发、沐浴用品。'],
-  ['skin','保湿霜','1 份','干冷环境下早晚保湿。'],
-  ['lip','润唇膏','1 支','放随身包，防止嘴唇干裂。'],
-  ['hand','护手霜','1 支','洗手后使用。'],
-  ['sun','防晒霜','1 支','雪地和海边反光时注意防晒。'],
-  ['sunglasses','太阳镜','1 副','减少雪地反光刺激。',true],
-  ['tissue','纸巾 / 湿巾','各 1 包','随身带少量。'],
-  ['makeup','化妆 / 卸妆用品','按需','精简日常用品，带卸妆产品。',true],
-  ['period','个人护理用品','按需','按个人情况准备卫生用品等。',true],
-  ['meds','常用药与创可贴','个人适量','携带本人常用药，保留原包装并核对入境规定。']
- ]],
- ['户外随身包',[
-  ['bag','小背包 / 保温袋','1 个','装水、备用手套和随身物品。'],
-  ['water','保温杯与饮水','1 个','出门前装温水。'],
-  ['snacks','能量小零食','1–2 份','户外行程间补充能量。',true],
-  ['warmers','暖宝宝','按需','按产品说明使用，避免直接接触皮肤。',true],
-  ['booking','浮冰活动集合定位','1 份','向运营方确认准确地点、时间和接送。'],
-  ['gear','户外活动装备确认','1 次','向运营方核对救生衣、防寒装备和天气取消安排。'],
-  ['backup','室内备选方案','1 个','风浪大或结冰严重时改去室内。'],
-  ['luggage','行李袋 / 脏衣袋','1–2 个','干湿、换洗衣物分开。',true]
- ]]
-];
+const packingDetails=[["证件与订单",[["passport","护照原件","每人 1 本","随身带，检查有效期和完好情况。可把个人资料页离线备份。"],["id","身份证","每人 1 张","用于国内往返交通和备用身份证明。"],["orders","往返交通与酒店订单截图","每人手机存 1 套","截图保存往返机票 / 车票、酒店确认单。保留姓名、日期、订单号和酒店俄文地址。已预约的演出或活动确认单也可一起存。"],["cash","卢布现金","¥1,000 ≈ ₽12,400","按 1 元人民币约 12.4 卢布折算。默认作为四人合计参考额，可在下方预算调整口径。兑换时备些小面额。"]]],["冬季穿搭 · 上身",[["down","防风保暖羽绒服","每人 1 件","穿在身上。选能盖住腰臀、有帽和收紧袖口的款式，海边风大时拉好拉链。"],["base-top","保暖内衣上衣","每人 3 件","穿 1 件、箱里 2 件。贴身排汗、保持干爽，三天每天换一件。"],["sweater","毛衣 / 抓绒中层","每人 2 件","穿 1 件、箱里 1 件。选能套在保暖内衣外的厚毛衣或抓绒，第二天换一件。"],["fleece","额外保暖中层","按需 1 件","若羽绒服或毛衣保暖不足，可加薄抓绒。先试穿，避免勒紧。",true],["hat","护耳保暖帽","每人 1 顶","戴到耳朵，户外保持头部保暖。想换照片造型可额外带 1 顶薄帽。"],["neck","围巾 / 脖套","每人 1 条","选能护住颈部的款式。可多带 1 条围巾换造型，和帽子二选一加带。"],["gloves","防风保暖手套","每人 1 双","选防风、便于操作手机的款式。海边拍照尽量戴着。"],["mask","防风面罩 / 口罩","按需 1–2 个","大风或体感很冷时遮住面颊和口鼻。",true],["gloves-spare","备用薄手套","按需 1 双","主手套湿了可换干的，拍照时也方便短时间操作手机。",true]]],["冬季穿搭 · 下身与鞋袜",[["base-bottom","加厚保暖打底裤","每人 2 条","穿 1 条、箱里 1 条。贴身但不勒，选适合严寒的加绒或羊毛混纺款。若容易出汗可多带 1 条。"],["pants","防风保暖外裤","每人 1 条","穿在打底裤外。选防风、宽松且有保暖层的长裤，蹲下时膝盖不紧。"],["underwear","换洗内衣裤","每人 4 套","穿 1 套、箱里 3 套，三天每天换洗并留 1 套备用。"],["boots","保暖防滑靴","每人 1 双","穿着出发。选防水、鞋底抓地且有保暖内里的靴子，穿厚袜后脚趾仍能活动。"],["socks","厚保暖袜","每人 4 双","穿 1 双、箱里 3 双。每天换干袜，另留 1 双备用，避免袜子过紧。"],["traction","防滑鞋套 / 冰爪","按需 1 双","路面结冰时按产品说明使用，进室内及时取下。",true],["sleepwear","睡衣 / 室内换洗衣物","每人 1 套","酒店室内穿，可选择轻薄舒适款。"]]],["电子设备与网络",[["sim","漫游卡 / SIM / eSIM","每人按需 1 份","提前确认手机兼容、俄罗斯网络覆盖和短信接收。"],["charger","充电器与线材","每人 1 套","出发前检查接口，放随身或易取位置。"],["adapter","欧标转换插头","每人 1 个或同行共用","确认酒店插座和设备插头形状。"],["powerbank","充电宝","每人 1 个","低温会掉电，贴身保温。乘机前核对航司和机场携带规定。"],["camera","相机与存储卡","按需 1 套","检查电池电量、卡内空间。冷相机进室内时装袋缓慢回温。",true],["offline","离线地图与翻译包","每人各 1 套","下载海参崴地图和中俄离线翻译包，断网测试。"],["apps","叫车与地图 App","每人各 1 个","提前安装并测试 Yandex Go、2GIS 或可用的地图 App。保存酒店和景点俄文地址。"]]],["洗护与个人用品",[["brush","牙刷牙膏","每人 1 套","酒店是否提供可提前确认，自带更稳妥。"],["wash","洗面奶 / 清洁用品","旅行装 1 套","按需分装洗发、沐浴用品。"],["skin","保湿霜","每人 1 份","干冷环境早晚保湿。"],["lip","润唇膏","每人 1 支","放随身包，外出随时补涂。"],["hand","护手霜","每人 1 支","洗手后使用。"],["sun","防晒霜","每人 1 支","户外出门前涂抹，雪地注意反光。"],["sunglasses","太阳镜","每人 1 副","雪地或海边反光时使用。"],["tissue","纸巾 / 湿巾","各 1 包","随身带少量。"],["makeup","化妆 / 卸妆用品","按需 1 套","精简分装，带好卸妆产品。",true],["period","个人护理用品","按需","根据个人情况准备卫生用品。",true],["meds","常用药与创可贴","个人适量","常用药保留原包装，出发前核对入境携带规定。"],["disposable-towel","一次性毛巾 / 浴巾","每人 3–4 套","自带独立包装的一次性洗脸巾、浴巾。按每天一套准备，留一套备用。"]]],["户外随身包",[["bag","小背包","每人 1 个","装水、备用手套和随身用品。"],["water","保温杯与温水","每人 1 个","出门前装温水，杯盖拧紧。"],["snacks","小零食","按需 1–2 份","长时间户外时随身带一点。",true],["warmers","暖宝宝","按需 2–4 片","按说明使用，避免直接接触皮肤。",true]]]];
 const packingLegacy=[
  ['passport','tickets','activity','insurance','cash'],
  ['down','base-top','base-bottom','boots','socks','hat','gloves','traction'],
@@ -734,6 +663,10 @@ packingLegacy.forEach((group,g)=>group.forEach((id,i)=>{
  }
 }));
 if(migrated)try{localStorage.setItem(packKey,JSON.stringify(packState))}catch(e){}
+if(!('orders' in packState)&&(packState.tickets||packState.hotel)){
+ packState.orders=!!(packState.tickets&&packState.hotel);
+ try{localStorage.setItem(packKey,JSON.stringify(packState))}catch(e){}
+}
 const packList=document.getElementById('packList');
 let packSelected=0;
 const packOrder=[0,4,1,2,3,5],packLabels=['证件订单','上身保暖','下身鞋袜','电子网络','洗护个人','户外随身'];
@@ -756,6 +689,7 @@ function packRender(){
  packList.innerHTML='<h3>'+group+'</h3>'+items.map(([id,name,qty,note,optional])=>
   '<label class="pack-item"><input type="checkbox" data-pack="'+id+'" '+(packState[id]?'checked':'')+'><span><b>'+name+'</b> <em>'+qty+'</em><small>'+(optional?'按需 · ':'建议准备 · ')+note+'</small></span></label>'
  ).join('');
+ if(packSelected===0)packList.innerHTML+='<div class="entry-note"><b>签证与入境材料</b><p>按目前公布的政策，持中国普通护照赴俄短期旅游、符合免签条件且停留不超过 30 天，可免办签证。签证是适用情况下需提前办理的入境文件。普通旅游符合免签条件时，通常无需另办一张“入境许可”。机票和酒店订单可用于说明行程，不能代替签证。若不符合免签条件，须提前办妥适用签证。入境时如收到移民卡，请妥善保管，入住后确认居留登记。</p><a href="https://ru.china-embassy.gov.cn/lsfw/zytz_142816/202607/t20260721_11989093.htm" target="_blank" rel="noopener">使馆免签通知 ↗</a> · <a href="https://vladivostok.china-consulate.gov.cn/chn/zytz/202603/t20260324_11879694.htm" target="_blank" rel="noopener">领事提醒 ↗</a></div>';
  packUpdate();
 }
 function choosePack(g){packSelected=g;packRender()}
@@ -881,13 +815,11 @@ function outfitArt(coat,scarf,hat){
 }
 function renderOutfits(){
  let rows=[
-  ['01 · 市区','复古暖色','酒红围巾搭奶油白帽，适合中央广场和老街街景。','#43576c','#994b60','#eee2cc','#e9dfd7'],
-  ['02 · 海岸','冷调海岸','灰蓝围巾搭藏蓝帽，灯塔拍照时保留防风手套。','#43576c','#83a8bd','#344d6a','#dceaf3'],
-  ['03 · 街拍','清爽撞色','浅色内搭露领口，用发夹或围巾换造型。','#43576c','#d6a861','#e8dac3','#f3e8d4']
+  ['第 1 天','基础穿法','保暖内衣 + 毛衣 + 羽绒服，下身穿打底裤和防风外裤。戴帽、围巾和手套。'],
+  ['第 2 天','海边防风','换备用毛衣和干燥内衣，围巾或帽子换一种搭配。灯塔和岛上注意护耳、护手。'],
+  ['第 3 天','轻量换造型','穿晾干的第一件毛衣，换干燥内衣。沿用外套和外裤，换围巾系法或发夹。']
  ];
- document.getElementById('outfitCards').innerHTML=rows.map(([day,title,desc,coat,scarf,hat,tone])=>
-  '<article class="outfit-card"><div class="outfit-art" style="--tone:'+tone+'">'+outfitArt(coat,scarf,hat)+'</div><div><span class="page-kicker">'+day+'</span><h3>'+title+'</h3><p>'+desc+'</p></div></article>'
- ).join('');
+ document.getElementById('outfitCards').innerHTML=rows.map(([day,title,desc])=>'<article class="outfit-step"><span class="page-kicker">'+day+'</span><h3>'+title+'</h3><p>'+desc+'</p></article>').join('');
 }
 let guideDay=0;
 const placeTips={"square":["广场散步、看节日布置","适合拍广场全景和建筑。滑冰场是否开放需现场确认。"],"eagle":["俯瞰金桥与港湾","从开放入口上观景台，拍完合照可先回室内暖身。"],"ship":["沿滨海步道散步","沿纪念碑与凯旋门一带拍照，留意结冰台阶。"],"light":["岸边远眺灯塔","拍灯塔和海岸线，风浪或潮汐不安全时留在岸上。"],"bridge":["车窗欣赏俄罗斯大桥","桥上不停车，过桥前准备好相机。"],"island":["按预约参加浮冰体验","使用运营方发来的集合定位，确认天气、接送和防寒装备。"],"cape":["可选海角徒步","需要单独预留白天时间。与浮冰和晚场演出冲突时优先取消。"],"theater":["观看预约演出","核对场次、电子票和入口，留出叫车及入场时间。"],"million":["历史街区漫步","沿街看老建筑、找街景取景点，路滑时缩短步行。"],"sport":["海滨散步拍照","拍海边与步道，风大时转去附近室内休息。"]};
@@ -912,8 +844,9 @@ function renderTripBudget(){
  let dinners=Number(document.getElementById('dinnerCount').value)||2;
  let island=document.getElementById('islandTransfer').checked!==false;
  let breakfast=document.getElementById('extraBreakfast').checked===true;
- let cashOnly=document.getElementById('cashOnly').checked!==false;
  let extra=Math.max(0,Math.min(100000,Number(document.getElementById('extraFood').value)||0));
+ let cashCny=Math.max(0,Math.min(100000,Number(document.getElementById('cashCny').value)||0));
+ let scope=document.getElementById('cashScope').value, cashGroup=cashCny*12.4*(scope==='person'?4:1);
  let rows=[
   ['午餐 · 3 次 × 4 人',6000,10800],
   ['晚餐 · '+dinners+' 次 × 4 人',dinners*4*900,dinners*4*1500],
@@ -928,19 +861,16 @@ function renderTripBudget(){
  let lo=rows.reduce((a,r)=>a+r[1],0),hi=rows.reduce((a,r)=>a+r[2],0);
  let money=n=>Math.round(n).toLocaleString('zh-CN');
  let range=(a,b)=>'₽'+money(a)+(a===b?'':'–'+money(b));
- let yuan=(a,b)=>'约 ¥'+money(a*.08084)+(a===b?'':'–'+money(b*.08084));
- let reserve=Math.ceil(hi*1.15/1000)*1000;
- let cashHi=cashOnly?reserve:Math.ceil(reserve*.4/1000)*1000;
- let cashLo=cashOnly?Math.floor(reserve*.8/1000)*1000:Math.floor(reserve*.3/1000)*1000;
+ let yuan=(a,b)=>'约 ¥'+money(a/12.4)+(a===b?'':'–'+money(b/12.4));
  document.getElementById('budgetResult').innerHTML=
   '<div class="budget-highlight"><div><small>四人预计消费</small><b>'+range(lo,hi)+'</b><span>'+yuan(lo,hi)+'</span></div>'+
-  '<div><small>'+(cashOnly?'建议四人备现金':'有可靠备用支付时的四人现金')+'</small><b>'+range(cashLo,cashHi)+'</b><span>'+yuan(cashLo,cashHi)+'</span></div></div>'+
-  '<p class="prep-note">人均消费 '+range(lo/4,hi/4)+' · 现金人均 '+range(cashLo/4,cashHi/4)+'。现金建议按高端预算加 15% 余量推算。</p>'+
+  '<div><small>'+(scope==='person'?'每人现金参考':'四人现金参考')+'</small><b>₽'+money(cashCny*12.4)+'</b><span>¥'+money(cashCny)+' · 四人合计 ₽'+money(cashGroup)+'</span></div></div>'+
+  (cashGroup<hi?'<p class="notice">若交通和餐饮主要靠现金，当前现金参考额低于四人预计消费上限约 ₽'+money(hi-cashGroup)+'。请按实际付款方式准备差额。</p>':'')+
   '<div class="budget-table-wrap"><table class="style-table"><thead><tr><th>项目</th><th>四人卢布</th><th>人民币参考</th></tr></thead><tbody>'+
   rows.map(([n,a,b])=>'<tr><td>'+n+'</td><td>'+range(a,b)+'</td><td>'+yuan(a,b)+'</td></tr>').join('')+'</tbody></table></div>'+
-  '<p class="prep-note">午餐按每人 500–900 ₽，晚餐 900–1,500 ₽，小食每日 150–300 ₽。早餐若自费按每人 200–400 ₽。餐厅点蟹前确认重量、单价和总价，额外费用填入上方。</p>';
+  '<p class="prep-note">午餐按每人 500–900 ₽，晚餐 900–1,500 ₽，小食每日 150–300 ₽。早餐若自费按每人 200–400 ₽。餐厅点蟹前确认重量、单价和总价。</p>';
 }
-['airportMode','dinnerCount','islandTransfer','extraBreakfast','cashOnly','extraFood'].forEach(id=>{
+['airportMode','dinnerCount','islandTransfer','extraBreakfast','cashCny','cashScope','extraFood'].forEach(id=>{
  document.getElementById(id).addEventListener('change',renderTripBudget);
 });
 renderTripBudget();
