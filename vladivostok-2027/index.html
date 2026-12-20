@@ -298,11 +298,6 @@ body{background:#e9f0f6;color:var(--ink)}
   <summary><span class="prep-kicker">STYLE</span><strong>四人冬季拍照穿搭</strong><span class="prep-hint">共用 20 寸箱</span></summary>
   <div class="prep-content">
     <p>按四人共用一个 20 寸箱规划。每人穿着最厚的羽绒服、靴子和一套保暖层出发，箱里放换洗薄层与配饰。颜色按现有衣服替换即可。</p>
-    <div class="style-days">
-      <div><span>DAY 1 · 市区建筑</span><h3>复古暖色</h3><p>奶油白、酒红、驼色配深色外套。中央广场和老街适合半身照、街景合照。</p></div>
-      <div><span>DAY 2 · 灯塔与海边</span><h3>冷调海岸</h3><p>灰蓝、藏蓝、银白配深色外套。换围巾或帽子颜色，保留防风保暖层。</p></div>
-      <div><span>DAY 3 · 市区漫步</span><h3>清爽撞色</h3><p>浅色内搭露出领口，换围巾系法或发夹。咖啡馆拍照时可脱外套。</p></div>
-    </div>
     <h3 class="style-heading">四人配色参考</h3>
     <div class="style-table-wrap"><table class="style-table">
       <thead><tr><th>成员</th><th>第 1 天</th><th>第 2 天</th><th>第 3 天</th></tr></thead>
@@ -354,7 +349,7 @@ body{background:#e9f0f6;color:var(--ink)}
 
 <div class="layout app-map-layout" id="mapLayout"><nav class="category-rail day-rail" id="dayRail" aria-label="选择行程日期"></nav>
 <div class="map" id="map"><svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="可拖动缩放的旅行地图"></svg><div class="maptools"><button onclick="zoomBy(1.5)" aria-label="放大">+</button><button onclick="zoomBy(1/1.5)" aria-label="缩小">−</button><button onclick="fitDay()" aria-label="适应路线">⌖</button></div><div class="legend" id="legend"></div><div class="credit" id="credit">离线底图 © OpenStreetMap contributors</div></div>
-<aside class="side" id="side"></aside></div><div class="foot" id="mapFoot">地图连线为行程顺序示意，非道路导航。景点标有“约”的点为区域估计；餐厅除已核对地址外均为近似定位。拖动地图、滚轮或双指缩放，点击圆点查看详情。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>；餐厅评分来自查询时的 Yandex Maps 页面，可能变化。</div></main>
+<aside class="side" id="side"></aside></div><div class="foot" id="mapFoot">地图连线为市区主要行程顺序示意，非道路导航。机场与可选海角请在站点列表中查看定位。景点标有“约”的点为区域估计；餐厅除已核对地址外均为近似定位。拖动地图、滚轮或双指缩放，点击圆点查看详情。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>；餐厅评分来自查询时的 Yandex Maps 页面，可能变化。</div></main>
 <nav class="guide-nav" aria-label="旅行指南导航"><div class="guide-nav-inner"><button type="button" data-guide-view="weather" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h11a4 4 0 0 0 .3-8A6 6 0 0 0 7 11a3.5 3.5 0 0 0 0 7Z"/></svg><span>天气预告</span></button><button type="button" data-guide-view="prep" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2 M8 11l2 2 5-5 M8 17h8"/></svg><span>行前准备</span></button><button type="button" data-guide-view="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg><span>行程地图</span></button><button type="button" data-guide-view="outfit" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 7l3 5 2-1v10h8V11l2 1 3-5-5-4c-1 3-7 3-8 0Z"/></svg><span>穿搭推荐</span></button><button type="button" data-guide-view="guide" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Z M12 6v15"/></svg><span>旅游攻略</span></button></div></nav>
 <script>
 function unpackMap(v){if(typeof v==='string'&&v.startsWith('§coords:')){let s=atob(v.slice(8)),i=0,a=43000000,b=131000000,out=[];function read(){let n=0,k=1,c;do{c=s.charCodeAt(i++);n+=(c&127)*k;k*=128}while(c&128);return n%2?-(n+1)/2:n/2}while(i<s.length){a+=read();b+=read();out.push([a/1e6,b/1e6])}return out}if(Array.isArray(v))return v.map(unpackMap);if(v&&typeof v==='object')for(const k of Object.keys(v))v[k]=unpackMap(v[k]);return v}
@@ -453,14 +448,14 @@ if(allRoutes){
  for(let p of places)pin(p,p.id==='hotel'?'#174a43':'#526e67',p.id==='hotel'?'住':'•',selected===p.id,()=>selectPlace(p.id));
  document.getElementById('legend').innerHTML=days.map(d=>'<span style="color:'+d.color+'">━ '+d.name+'</span>').join(' · ')+'<br>全程顺序示意';return;
 }
-let ids=routeIds(),coords=ids.map(get).map(p=>[p.lat,p.lon]);line(coords,{fill:'none',stroke:'white','stroke-width':7,'stroke-linejoin':'round'});line(coords,{fill:'none',stroke:days[day].color,'stroke-width':4,'stroke-dasharray':'9 6','stroke-linejoin':'round'});
+let ids=routeIds(),coords=ids.filter(id=>id!=='airport'&&id!=='cape').map(get).map(p=>[p.lat,p.lon]);line(coords,{fill:'none',stroke:'white','stroke-width':7,'stroke-linejoin':'round'});line(coords,{fill:'none',stroke:days[day].color,'stroke-width':4,'stroke-dasharray':'9 6','stroke-linejoin':'round'});
 if(foodMode||showFood)foodPins();
 let seen=new Set();ids.forEach((id,i)=>{if(seen.has(id))return;seen.add(id);let p=get(id);pin(p,id==='hotel'?'#174a43':days[day].color,id==='hotel'?'住':String(i+1),selected===id,()=>selectPlace(id))});
 if(!seen.has('hotel'))pin(get('hotel'),'#174a43','住',selected==='hotel',()=>selectPlace('hotel'));
 let metres=100/scale*Math.cos(center[0]*Math.PI/180)*40075016.686/268435456;let nice=10**Math.floor(Math.log10(metres));let length=nice/(Math.cos(center[0]*Math.PI/180)*40075016.686/268435456)*scale;el('path',{d:'M 14 '+(h-12)+' v -5 h '+length+' v 5',stroke:'#264a46',fill:'none','stroke-width':2});el('text',{x:14,y:h-20,class:'scale'}).textContent=nice>=1000?nice/1000+' km':nice+' m';
 document.getElementById('legend').innerHTML='<b style="color:'+days[day].color+'">━ '+days[day].name+' 路线</b> · ● 住处'+(foodMode||showFood?' · <span class="foodtag">● 餐厅</span>':'')+'<br>虚线为行程顺序';}
 function fit(points){if(!points.length)return;let [w,h]=size();let ps=points.map(p=>merc(p.lat,p.lon));let xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);let a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);center=unmerc((a+b)/2,(c+d)/2);scale=Math.max(.0005,Math.min(4,(w-90)/Math.max(b-a,10),(h-110)/Math.max(d-c,10)));renderMap()}
-function fitDay(){let ids=routeIds().filter(id=>id!=='airport');if(foodMode&&!showFood)fit(visibleFoods().concat(get('hotel')));else fit(ids.map(get));}
+function fitDay(){let ids=routeIds().filter(id=>id!=='airport'&&id!=='cape');if(foodMode&&!showFood)fit(visibleFoods().concat(get('hotel')));else fit(ids.map(get));}
 function focus(p){center=[p.lat,p.lon];scale=Math.max(scale,1);renderMap()}
 function zoomBy(z){scale=Math.max(.0005,Math.min(8,scale*z));renderMap()}
 function selectPlace(id){selected=id;renderSide();renderMap();if(innerWidth<=850)document.getElementById('side').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -784,7 +779,7 @@ const weatherSnapshot={"fetched":"2026-12-20T04:47:11.1098733Z","daily":{"time":
 function weatherIcon(code){
  let cloud='<path d="M6 19h12a4 4 0 0 0 .4-8A6 6 0 0 0 7 12a3.5 3.5 0 0 0-1 7Z"/>',
  sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>';
- let shape=code===0?sun:code>=71&&code<=86?cloud+'<path d="m8 21 1 1m4-1 1 1m4-1 1 1"/>':code>=51?cloud+'<path d="m9 21-1 2m6-2-1 2"/>':code===45||code===48?'<path d="M3 8h18M5 12h14M3 16h18M7 20h10"/>':cloud;
+ let shape=code===0?sun:[71,73,75,77,85,86].includes(code)?cloud+'<path d="m8 21 1 1m4-1 1 1m4-1 1 1"/>':code>=51?cloud+'<path d="m9 21-1 2m6-2-1 2"/>':code===45||code===48?'<path d="M3 8h18M5 12h14M3 16h18M7 20h10"/>':cloud;
  return '<svg class="weather-icon" viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>';
 }
 function localToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Vladivostok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -814,7 +809,9 @@ async function refreshWeather(){
  button.disabled=true;status.textContent='正在查询预报…';
  try{
   let url='https://api.open-meteo.com/v1/forecast?latitude=43.1156&longitude=131.8770&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,apparent_temperature_min&timezone=Asia%2FVladivostok&forecast_days=16';
-  let res=await fetch(url);if(!res.ok)throw Error('forecast');
+  let controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000),res;
+  try{res=await fetch(url,{signal:controller.signal})}finally{clearTimeout(timer)}
+  if(!res.ok)throw Error('forecast');
   let daily=(await res.json()).daily;if(!daily||!daily.time)throw Error('data');
   let cached={daily,fetched:new Date().toISOString()};
   try{localStorage.setItem('vvo-weather-v3',JSON.stringify(cached))}catch(e){}
@@ -884,8 +881,8 @@ function outfitArt(coat,scarf,hat){
 }
 function renderOutfits(){
  let rows=[
-  ['01 · 市区','复古暖色','酒红围巾 + 奶油白帽，深色外套保持统一。','#43576c','#994b60','#eee2cc','#e9dfd7'],
-  ['02 · 海岸','冷调海岸','灰蓝围巾 + 藏蓝帽，选防风手套。','#43576c','#83a8bd','#344d6a','#dceaf3'],
+  ['01 · 市区','复古暖色','酒红围巾搭奶油白帽，适合中央广场和老街街景。','#43576c','#994b60','#eee2cc','#e9dfd7'],
+  ['02 · 海岸','冷调海岸','灰蓝围巾搭藏蓝帽，灯塔拍照时保留防风手套。','#43576c','#83a8bd','#344d6a','#dceaf3'],
   ['03 · 街拍','清爽撞色','浅色内搭露领口，用发夹或围巾换造型。','#43576c','#d6a861','#e8dac3','#f3e8d4']
  ];
  document.getElementById('outfitCards').innerHTML=rows.map(([day,title,desc,coat,scarf,hat,tone])=>
