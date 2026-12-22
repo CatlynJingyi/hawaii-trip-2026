@@ -643,20 +643,6 @@ function foodCard(f){} function refreshFoodCards(){
  let list=visibleFoods();box.innerHTML=list.length?list.map(foodCard).join(''):'<div class="notice">没有符合筛选条件的餐厅。</div>';
  renderMap();
 }
-renderSide=function(){
- if(!foodMode||selected==='cluster'){oldRenderSide();return}
- let side=document.getElementById('side');
- let categories=['经济','简餐','海鲜','聚餐','观景','暖身','家常菜','酒店'];
- side.innerHTML='<div class="eyebrow">WINTER DINING</div><h2>餐厅图鉴</h2><div class="muted">对照 '+days[day].name+' 路线 · 点击卡片定位</div>'+
- '<div class="foodhead"><input aria-label="搜索餐厅" placeholder="搜索餐厅、菜品或俄文名" value="'+safe(queryFood)+'" oninput="queryFood=this.value;refreshFoodCards()">'+
- '<div class="foodfilters"><select aria-label="菜系筛选" onchange="cuisineFilter=this.value;refreshFoodCards()"><option value="all">全部菜系</option>'+
- categories.map(c=>'<option '+(cuisineFilter===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'+
- '<select aria-label="排序" onchange="sortFood=this.value;refreshFoodCards()"><option value="near" '+(sortFood==='near'?'selected':'')+'>离路线最近</option><option value="rating" '+(sortFood==='rating'?'selected':'')+'>评分优先</option></select>'+
- '<select aria-label="范围" onchange="foodFilter=this.value;refreshFoodCards()"><option value="all" '+(foodFilter==='all'?'selected':'')+'>全部日期</option><option value="day" '+(foodFilter==='day'?'selected':'')+'>当天及备选</option></select></div>'+
- '<label class="filter"><input type="checkbox" '+(onlySaved?'checked':'')+' onchange="onlySaved=this.checked;refreshFoodCards()">只看收藏</label></div>'+
- '<p class="foodnote">人民币按 2026-12-20 参考汇率 1 ₽ ≈ ¥0.08065 估算，实际支付以结算汇率为准。<a target="_blank" rel="noopener" href="https://www.quarker.net/cny-rub/">汇率来源</a>。预算估算与公开报价已分别标注。可点 Yandex 查看门店相册。</p><div id="foodCards"></div>';
- refreshFoodCards();
-};
 const originalChooseFood=chooseFood;
 chooseFood=function(){selected='f5';originalChooseFood();selected='f5';renderSide();renderMap()};
 const originalSelectFood=selectFood;
@@ -952,6 +938,9 @@ Object.assign(foods[9],{ru:'Меланж, район Семёновской',des
 Object.assign(foods[12],{desc:'剧院内小食为原表备选，具体营业点待确认。'});
 Object.assign(foods[13],{ru:'Харьковская 8',desc:'格鲁吉亚菜，欣卡利、哈恰普里。已核对地址，地图坐标待确认。'});
 Object.assign(foods[14],{desc:'商场餐饮区，具体店铺和营业情况现场确认。'});
+const barPlace=Object.assign(F('Chinoaru','Chinoaru, Семёновская улица, 3А',43.119549,131.881169,1,'百万街区的俄亚风味鸡尾酒吧。可请调酒师推荐清爽、不太甜的特调。价格为含餐人均参考，单杯另看酒单。'),{point:[43.119549,131.881169,'楼址附近'],category:'咖啡酒吧',cuisine:'鸡尾酒吧',hours:'周五通常 18:00 起 · 元旦待确认',budget:[2000,2500,'含餐人均参考']});
+foods.push(barPlace);
+function evening(){return '<article class="meal" id="nightBar"><b>20:00–21:30 · 可选小酌</b><h3>Chinoaru</h3>百万街区 · Семёновская, 3А<p>回酒店入住、吃过晚饭后再出发。从赤道酒店步行约 800 米，预留 15 分钟。路滑或返程太冷就叫车。</p><p>主打俄亚风味特调。含餐人均参考 ₽2,000–2,500（约 ¥161–202），单杯价格看当晚酒单。</p><p>元旦营业待确认，请前台帮忙问四人位。</p><p lang="ru">Вы открыты 1 января? Есть столик на четверых на 20:00?</p><a href="tel:+74232171717">+7 423 217-17-17</a> · <a target="_blank" rel="noopener" href="https://millrest.ru/chinoaru/">酒吧官网 ↗</a><br><a target="_blank" rel="noopener" href="https://yandex.com/maps/?rtext=43.115387,131.876771~43.119549,131.881169&amp;rtt=pd">从酒店步行导航 ↗</a></article>'}
 function hasPoint(f){return !!f.point}
 nearest=function(f){
  let candidates=[...new Set(routeIds())].filter(id=>!['airport','bridge','island','cape'].includes(id)).map(get);
@@ -1114,7 +1103,7 @@ renderSide=function(){
  side.innerHTML='<div class="eyebrow">DAILY ROUTE</div><h2>'+(allRoutes?'三天路线概览':days[day].name+' 行程')+'</h2>'+
  (!allRoutes&&day===0?'<button class="trainOpen" onclick="openTrain()"><span>机场小火车 · 乘车指南<small>09:40 → 10:32　走法 / 买票 / 时刻表</small></span>›</button>':'')+detail+
  (allRoutes?days.map((d,i)=>'<button class="listitem" onclick="chooseDay('+i+')"><b>'+d.name+'</b><span>'+safe(d.ids.filter(id=>id!=='airport'&&id!=='cape').map(id=>get(id).n).join(' → '))+'</span></button>').join(''):
- '<div class="eyebrow">活动顺序与交通</div>'+rows+
+ '<div class="eyebrow">活动顺序与交通</div>'+rows+(day===0?evening():'')+
  (day===1?'<div class="transfer-card"><b>可选 · 托比津纳海角</b><span>需另留白天，先确认时间与天气。</span><button class="action-btn" onclick="selectPlace(\'cape\')">查看介绍</button></div>':''));
 };
 document.getElementById('mapFoot').innerHTML='路线按公开街道路网估算，虚线为顺序示意。机场在市区地图之外，浮冰集合点以运营方定位为准。地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>。餐厅资料参考 Yandex Maps 与公开地址，节假日营业时间请复核。';
@@ -1162,4 +1151,4 @@ toolbar();fitDay();renderSide();
 </section></dialog><script>
 function openTrain(){let box=document.getElementById('rail');box.showModal();box.scrollTop=0}
 if(location.hash==='#train')openTrain()
-</script><script>if(location.hash==='#lunch'||location.hash==='#bags'){selected=location.hash==='#bags'?'hotel':'lunch';renderSide();renderMap();let card=document.querySelector('.meal');card.open=true;requestAnimationFrame(()=>card.scrollIntoView({block:'start'}))}</script></body></html>
+</script><script>if(location.hash==='#lunch'||location.hash==='#bags'){selected=location.hash==='#bags'?'hotel':'lunch';renderSide();renderMap();let card=document.querySelector('.meal');card.open=true;requestAnimationFrame(()=>card.scrollIntoView({block:'start'}))}</script><script>if(location.hash==='#bar'){requestAnimationFrame(()=>document.getElementById('nightBar').scrollIntoView({block:'center'}))}</script></body></html>
