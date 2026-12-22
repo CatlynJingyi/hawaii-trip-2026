@@ -633,7 +633,7 @@ try{savedFood=JSON.parse(localStorage.getItem('vvoFoodSaved')||'{}')}catch(e){}
 function toggleSaved(i){savedFood[i]=!savedFood[i];try{localStorage.setItem('vvoFoodSaved',JSON.stringify(savedFood))}catch(e){}refreshFoodCards()}
 visibleFoods=function(){
  let list=foods.filter((f,i)=>(foodFilter==='all'||f.day===day+1||f.day===0)&&
- (cuisineFilter==='all'||f.category===cuisineFilter)&&(!onlySaved||savedFood[i])&&
+ (cuisineFilter==='all'||f.category===cuisineFilter||f.extraCategory===cuisineFilter)&&(!onlySaved||savedFood[i])&&
  (!queryFood||[f.n,f.ru,f.cuisine,f.desc].join(' ').toLowerCase().includes(queryFood.toLowerCase())));
  return list.sort((a,b)=>sortFood==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):nearest(a)[1]-nearest(b)[1]);
 };
@@ -938,9 +938,9 @@ Object.assign(foods[9],{ru:'Меланж, район Семёновской',des
 Object.assign(foods[12],{desc:'剧院内小食为原表备选，具体营业点待确认。'});
 Object.assign(foods[13],{ru:'Харьковская 8',desc:'格鲁吉亚菜，欣卡利、哈恰普里。已核对地址，地图坐标待确认。'});
 Object.assign(foods[14],{desc:'商场餐饮区，具体店铺和营业情况现场确认。'});
-const barPlace=Object.assign(F('Chinoaru','Chinoaru, Семёновская улица, 3А',43.119549,131.881169,1,'百万街区的俄亚风味鸡尾酒吧。可请调酒师推荐清爽、不太甜的特调。价格为含餐人均参考，单杯另看酒单。'),{point:[43.119549,131.881169,'楼址附近'],category:'咖啡酒吧',cuisine:'鸡尾酒吧',hours:'周五通常 18:00 起 · 元旦待确认',budget:[2000,2500,'含餐人均参考']});
+const barPlace=Object.assign(F('Chinoaru','Chinoaru, Семёновская улица, 3А',43.119549,131.881169,1,'第一晚可在这里吃晚餐，再留下喝鸡尾酒。四人可先分一份蟹肉烤面包和章鱼薄片，再各点一份热菜。酒水另看酒单，元旦营业待确认。'),{point:[43.119549,131.881169,'楼址附近'],category:'泛亚料理',extraCategory:'咖啡酒吧',cuisine:'泛亚料理 · 鸡尾酒吧',hours:'周五通常 18:00 起 · 元旦待确认',budget:[2000,2500,'含餐人均参考']});
 foods.push(barPlace);
-function evening(){return '<article class="meal" id="nightBar"><b>20:00–21:30 · 可选小酌</b><h3>Chinoaru</h3>百万街区 · Семёновская, 3А<p>回酒店入住、吃过晚饭后再出发。从赤道酒店步行约 800 米，预留 15 分钟。路滑或返程太冷就叫车。</p><p>主打俄亚风味特调。含餐人均参考 ₽2,000–2,500（约 ¥161–202），单杯价格看当晚酒单。</p><p>元旦营业待确认，请前台帮忙问四人位。</p><p lang="ru">Вы открыты 1 января? Есть столик на четверых на 20:00?</p><a href="tel:+74232171717">+7 423 217-17-17</a> · <a target="_blank" rel="noopener" href="https://millrest.ru/chinoaru/">酒吧官网 ↗</a><br><a target="_blank" rel="noopener" href="https://yandex.com/maps/?rtext=43.115387,131.876771~43.119549,131.881169&amp;rtt=pd">从酒店步行导航 ↗</a></article>'}
+function evening(){return '<article class="meal" id="nightBar"><b>18:30–21:30 · 晚餐与小酌（可选）</b><h3>Chinoaru</h3>百万街区 · Семёновская, 3А<p><b>18:15</b> 从赤道酒店出发，步行约 800 米，预留 15 分钟。路滑就叫车。</p><p><b>18:30–20:00 晚餐</b> 四人可分享蟹肉烤面包、章鱼薄片，再各选一份热菜。以当晚菜单为准。</p><p><b>20:00–21:30 小酌</b> 想喝酒就留在原桌点特调，结束后步行或打车回酒店。</p><p>人均消费参考 ₽2,000–2,500（约 ¥161–202），单杯价格看当晚酒单。</p><p>元旦营业待确认，请前台帮忙问四人位。</p><p lang="ru">Вы работаете 1 января? Можно у вас поужинать? Есть столик на четверых на 18:30?</p><a href="tel:+74232171717">+7 423 217-17-17</a> · <a target="_blank" rel="noopener" href="https://millrest.ru/chinoaru/">餐吧官网 ↗</a><br><a target="_blank" rel="noopener" href="https://yandex.com/maps/?rtext=43.115387,131.876771~43.119549,131.881169&amp;rtt=pd">从酒店步行导航 ↗</a></article>'}
 function hasPoint(f){return !!f.point}
 nearest=function(f){
  let candidates=[...new Set(routeIds())].filter(id=>!['airport','bridge','island','cape'].includes(id)).map(get);
@@ -949,8 +949,8 @@ nearest=function(f){
 const typeOptions=[...new Set(foodTypes)].sort((a,b)=>['俄式传统','海鲜与帝王蟹','烤肉与牛排','格鲁吉亚菜','远东菜','泛亚料理','欧洲西餐','综合西餐','咖啡酒吧','酒店餐饮'].indexOf(a)-['俄式传统','海鲜与帝王蟹','烤肉与牛排','格鲁吉亚菜','远东菜','泛亚料理','欧洲西餐','综合西餐','咖啡酒吧','酒店餐饮'].indexOf(b));
 visibleFoods=function(){
  let list=foods.filter((f,i)=>(foodFilter==='all'||f.day===day+1||f.day===0)&&
- (cuisineFilter==='all'||f.category===cuisineFilter)&&(!onlySaved||savedFood[i])&&
- (!queryFood||[f.n,f.ru,f.category,f.desc].join(' ').toLowerCase().includes(queryFood.toLowerCase())));
+ (cuisineFilter==='all'||f.category===cuisineFilter||f.extraCategory===cuisineFilter)&&(!onlySaved||savedFood[i])&&
+ (!queryFood||[f.n,f.ru,f.category,f.extraCategory,f.desc].join(' ').toLowerCase().includes(queryFood.toLowerCase())));
  return list.sort((a,b)=>sortFood==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):
  (hasPoint(a)?nearest(a)[1]:Infinity)-(hasPoint(b)?nearest(b)[1]:Infinity));
 };
@@ -967,7 +967,7 @@ function mapFoodSelect(i){
 foodCard=function(f){
  let i=foods.indexOf(f);
  return '<article class="foodcard '+(selected==='f'+i?'selected':'')+'">'+
- '<div class="eyebrow">'+safe(f.category)+'</div><h3>'+safe(f.n)+'</h3><div class="ru">'+safe(f.ru)+'</div>'+
+ '<div class="eyebrow">'+safe(f.extraCategory?f.category+' · '+f.extraCategory:f.category)+'</div><h3>'+safe(f.n)+'</h3><div class="ru">'+safe(f.ru)+'</div>'+
  '<div class="foodmeta"><span class="rating">'+(f.rating?'★ '+safe(f.rating):'评分待核实')+'</span><span class="pill">'+budgetText(f.budget)+' / 人</span></div>'+
  '<p>'+safe(f.desc)+'</p><div class="foodnote">'+safe(nearestLabel(f))+'</div>'+
  '<div class="foodnote">'+safe(f.point?f.point[2]+' · 定位仅供参考':'未标地图 · 请打开店铺定位')+'</div>'+
