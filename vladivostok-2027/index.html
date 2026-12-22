@@ -315,7 +315,7 @@ body{background:#e9f0f6;color:var(--ink)}
     <p>酒店已订，以下按四人同行、共乘一辆车估算。机票、酒店、演出、浮冰项目、购物和帝王蟹大餐另计。</p>
     <div class="budget-options">
       <label>机场往返
-        <select id="airportMode"><option value="car">一辆车</option><option value="two">两辆车</option><option value="rail">机场列车</option></select>
+        <select id="airportMode"><option value="car">一辆车</option><option value="two">两辆车</option><option value="rail" selected>机场列车</option></select>
       </label>
       <label>晚餐次数
         <select id="dinnerCount"><option value="2">2 次</option><option value="3">3 次</option></select>
@@ -415,7 +415,7 @@ body{background:#e9f0f6;color:var(--ink)}
 </section>
 
 <div class="layout app-map-layout" id="mapLayout"><nav class="category-rail day-rail" id="dayRail" aria-label="选择行程日期"></nav>
-<div class="map" id="map"><svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="可拖动缩放的旅行地图"></svg><button id="mapRemoteStop" class="remote-stop" hidden onclick="selectPlace('airport')">✈ VVO 机场 · 市区地图外</button><div class="maptools"><button onclick="zoomBy(1.5)" aria-label="放大">+</button><button onclick="zoomBy(1/1.5)" aria-label="缩小">−</button><button onclick="fitDay()" aria-label="适应路线">⌖</button></div><div class="legend" id="legend"></div><div class="credit" id="credit">离线底图 © OpenStreetMap contributors</div></div>
+<div class="map" id="map"><svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="可拖动缩放的旅行地图"></svg><button id="mapRemoteStop" class="remote-stop" hidden onclick="day===0?openTrain():selectPlace('airport')">✈ VVO 机场 · 交通</button><div class="maptools"><button onclick="zoomBy(1.5)" aria-label="放大">+</button><button onclick="zoomBy(1/1.5)" aria-label="缩小">−</button><button onclick="fitDay()" aria-label="适应路线">⌖</button></div><div class="legend" id="legend"></div><div class="credit" id="credit">离线底图 © OpenStreetMap contributors</div></div>
 <aside class="side" id="side"></aside></div><div class="foot" id="mapFoot">地图连线为市区主要行程顺序示意，非道路导航。机场与可选海角请在站点列表中查看定位。景点标有“约”的点为区域估计；餐厅除已核对地址外均为近似定位。拖动地图、滚轮或双指缩放，点击圆点查看详情。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>；餐厅评分来自查询时的 Yandex Maps 页面，可能变化。</div></main>
 <nav class="guide-nav" aria-label="旅行指南导航"><div class="guide-nav-inner"><button type="button" data-guide-view="weather" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h11a4 4 0 0 0 .3-8A6 6 0 0 0 7 11a3.5 3.5 0 0 0 0 7Z"/></svg><span>天气预告</span></button><button type="button" data-guide-view="prep" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2 M8 11l2 2 5-5 M8 17h8"/></svg><span>行前准备</span></button><button type="button" data-guide-view="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg><span>行程地图</span></button><button type="button" data-guide-view="outfit" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 7l3 5 2-1v10h8V11l2 1 3-5-5-4c-1 3-7 3-8 0Z"/></svg><span>穿搭推荐</span></button><button type="button" data-guide-view="guide" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Z M12 6v15"/></svg><span>旅游攻略</span></button></div></nav>
 <script>
@@ -438,7 +438,7 @@ P('theater','马林斯基剧院','Мариинский театр Приморс
 P('million','百万卡街区','Миллионка',43.1178,131.8808,'散步','历史街巷散步，注意路面结冰。','约'),
 P('sport','体育港海滨','Спортивная набережная',43.119,131.872,'散步','海滨散步、拍照，风大可转室内。','约')];
 const days=[
-{name:'1月1日',color:'#247c91',ids:['airport','station','hotel','square','eagle','ship','hotel'],times:['08:00 抵达','09:30 进城','11:00 寄存','11:00–13:30','13:30–14:45','14:45–16:30','16:30 后']},
+{name:'1月1日',color:'#247c91',ids:['airport','station','hotel','square','eagle','ship','hotel'],times:['08:00 抵达','10:32 到站 · 7205 次','11:00 寄存','11:00–13:30','13:30–14:45','14:45–16:30','16:30 后']},
 {name:'1月2日',color:'#496eb0',ids:['hotel','light','bridge','island','cape','theater','hotel'],times:['09:00 出发','09:30–10:30','10:30 后','13:00–15:00','可选，建议另排','18:30 前到场','散场后']},
 {name:'1月3日',color:'#995579',ids:['hotel','million','sport','hotel','station','airport'],times:['10:00 退房','11:00 起','白天散步','16:30 取行李','核对列车','23:30 计划起飞']}];
 const F=(n,ru,lat,lon,day,desc,rating='',url='')=>({n,ru,lat,lon,day,desc,rating,url,kind:'餐厅'});
@@ -539,12 +539,7 @@ async function copyAddress(){
  catch(e){let t=document.getElementById('copyStatus');t.textContent=p.ru+' Владивосток（长按选中复制）'}
 }
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderSide(){if(selected==='cluster'){document.getElementById('side').innerHTML='<div class="eyebrow">餐厅密集区域</div><h2>选择餐厅</h2><p class="muted">这些点距离很近，点击查看详情。</p>'+clusterItems.map(f=>'<button class="listitem" onclick="selectFood('+foods.indexOf(f)+');focus(foods['+foods.indexOf(f)+'])"><span class="num" style="--c:#b85e23">餐</span><span><b>'+safe(f.n)+'</b><small>'+(f.rating?'★ '+f.rating:'评分待核实')+'</small></span></button>').join('')+'<button class="control" onclick="selected=\'hotel\';renderSide()">返回</button>';return}let p=selected.startsWith('f')?foods[Number(selected.slice(1))]:get(selected);let isFood=p&&p.kind==='餐厅';let side=document.getElementById('side');let detail='';
-if(p){let near=isFood?nearest(p):null;detail='<div class="detail"><div class="eyebrow">'+p.kind+'</div><h3>'+safe(p.n)+'</h3><div class="muted">'+safe(p.ru)+'</div><p style="margin-top:8px">'+safe(p.desc)+'</p>'+(p.extra?'<div class="notice">'+safe(p.extra)+'</div>':'')+(isFood?'<p class="foodtag">★ '+(p.rating?p.rating+'/5 · Yandex 查询值':'评分待核实')+'</p><p class="muted">距当日最近站「'+near[0].n+'」约 '+near[1].toFixed(1)+' km（直线，位置估算）</p>':'')+'<a class="link" target="_blank" rel="noopener" href="'+navlink(p)+'">打开外部导航 ↗</a>'+(isFood&&p.url?' <a class="muted" target="_blank" href="'+p.url+'">评分来源</a>':'')+'</div>'}
-if(p)detail+='<div class="filter"><button class="control" onclick="copyAddress()">复制俄文地址</button><a class="muted" target="_blank" rel="noopener" href="'+googlelink(p)+'">Google 地图 ↗</a></div><div class="muted" id="copyStatus"></div>';
-let list=foodMode?visibleFoods().map(f=>{let i=foods.indexOf(f),n=nearest(f);return '<button class="listitem '+(selected==='f'+i?'selected':'')+'" onclick="selectFood('+i+');focus(foods['+i+'])"><span class="num" style="--c:#b85e23">餐</span><span><b>'+safe(f.n)+'</b><span class="muted">'+(f.rating?'★ '+f.rating:'评分待核实')+' · 距'+n[0].n+'约 '+n[1].toFixed(1)+' km</span></span></button>'}).join(''):
-routeIds().map((id,i)=>{let p=get(id);return '<button class="listitem '+(selected===id?'selected':'')+'" onclick="selectPlace(\''+id+'\');focus(get(\''+id+'\'))"><span class="num" style="--c:'+days[day].color+'">'+(id==='hotel'?'住':i+1)+'</span><span><b>'+p.n+'</b><span class="muted">'+days[day].times[i]+'</span></span></button>'}).join('');
-side.innerHTML='<div class="eyebrow">'+(foodMode?'RESTAURANTS':'DAILY ROUTE')+'</div><h2>'+(foodMode?'餐厅与路线对照':days[day].name+' 行程')+'</h2><div class="muted">'+(foodMode?'按距当日路线最近站的直线距离排序':'点击地图圆点或下方站点查看')+'</div>'+detail+(foodMode?'<div class="filter"><label>餐厅范围 <select onchange="foodFilter=this.value;renderMap();renderSide()"><option value="all" '+(foodFilter==='all'?'selected':'')+'>全部</option><option value="day" '+(foodFilter==='day'?'selected':'')+'>当天与备选</option></select></label></div>':'')+'<div class="eyebrow" style="margin-top:12px">'+(foodMode?'餐厅清单':'活动顺序')+'</div>'+list;}
+function renderSide(){}
 function toolbar(){document.getElementById('toolbar').innerHTML=days.map((d,i)=>'<button class="tab '+(!foodMode&&day===i?'active':'')+'" onclick="chooseDay('+i+')">'+d.name+'</button>').join('')+'<button class="tab '+(foodMode?'active':'')+'" onclick="chooseFood()">🍴 餐厅地图</button><span class="spacer"></span><label class="filter"><input type="checkbox" '+(showFood?'checked':'')+' onchange="showFood=this.checked;renderMap();renderSide()">叠加餐厅</label><button class="control" onclick="overview()">全程概览</button>'+(foodMode?'<select aria-label="对照日期" onchange="day=+this.value;fitDay();renderSide()">'+days.map((d,i)=>'<option value="'+i+'" '+(day===i?'selected':'')+'>对照 '+d.name+'</option>').join('')+'</select>':'')}
 function chooseDay(i){day=i;foodMode=false;allRoutes=false;selected='hotel';toolbar();fitDay();renderSide()}
 function chooseFood(){foodMode=true;allRoutes=false;selected='hotel';toolbar();fitDay();renderSide()}
@@ -1029,7 +1024,7 @@ foodCard=function(f){
  '<a target="_blank" rel="noopener" href="'+safe(f.url||navlink(f))+'">Yandex 店铺 ↗</a></div></article>';
 };
 function transfer(a,b){
- let key=a+'-'+b,record=routeData.routes[key],p=get(a),q=get(b);
+ if(a==='airport')return {mode:'机场小火车 · 7205 次',note:'09:40 发车，10:32 到市区。备选 10:40。普通票每人 ₽185（约 ¥15）。'};let key=a+'-'+b,record=routeData.routes[key],p=get(a),q=get(b);
  if(a==='airport'||b==='airport')return {mode:'机场列车 / 打车',note:'先查机场列车当天班次，车程约 52 分钟。赶航班或错过班次时叫车。',url:'https://aerovlad.ru/en/transport/trains'};
  if(b==='bridge')return {mode:'打车途经',note:'与下一段合并叫车，过俄罗斯大桥，不在桥上停车。'};
  if(a==='bridge'||b==='island'||a==='island')return {mode:'打车 / 预约接送',note:'按项目方发来的集合点定位叫车，确认返程接车。岛上标记仅为区域参考。'};
@@ -1146,7 +1141,7 @@ renderSide=function(){
   '<button class="listitem '+(selected===id?'selected':'')+'" onclick="selectPlace(\''+id+'\');focus(get(\''+id+'\'))"><span class="num" style="--c:'+days[day].color+'">'+(id==='hotel'?'住':i+1)+'</span><span><b>'+safe(q.n)+'</b><span class="muted">'+safe(days[day].times[days[day].ids.indexOf(id)]||'')+'</span></span></button>';
  }).join('');
  side.innerHTML='<div class="eyebrow">DAILY ROUTE</div><h2>'+(allRoutes?'三天路线概览':days[day].name+' 行程')+'</h2>'+
- '<p class="muted">点击地图名称或下方站点查看活动与转场。</p>'+detail+
+ (!allRoutes&&day===0?'<button class="trainOpen" onclick="openTrain()"><span>机场小火车 · 乘车指南<small>09:40 → 10:32　走法 / 买票 / 时刻表</small></span>›</button>':'')+detail+
  (allRoutes?days.map((d,i)=>'<button class="listitem" onclick="chooseDay('+i+')"><b>'+d.name+'</b><span>'+safe(d.ids.filter(id=>id!=='airport'&&id!=='cape').map(id=>get(id).n).join(' → '))+'</span></button>').join(''):
  '<div class="eyebrow">活动顺序与交通</div>'+rows+
  (day===1?'<div class="transfer-card"><b>可选 · 托比津纳海角</b><span>需另留白天，先确认时间与天气。</span><button class="action-btn" onclick="selectPlace(\'cape\')">查看介绍</button></div>':''));
@@ -1155,4 +1150,45 @@ document.getElementById('mapFoot').innerHTML='路线按公开街道路网估算�
 toolbar();fitDay();renderSide();
 
 </script>
-<script>if(location.hash==='#outfit')setGuideView('outfit')</script></body></html>
+<script>if(location.hash==='#outfit')setGuideView('outfit')</script><style>
+#rail{width:min(94vw,490px);max-width:none;max-height:86dvh;margin:auto;padding:0;border:0;border-radius:20px;background:#f6faff;color:#203d55;box-shadow:0 14px 70px #122f5555;font:15px/1.6 system-ui,sans-serif;overscroll-behavior:contain}
+#rail::backdrop{background:#0d243bad}body:has(#rail[open]){overflow:hidden}
+#rail form,.trainOpen{display:flex;align-items:center;justify-content:space-between;background:#214e6d;color:white;padding:10px 16px}
+#rail form{position:sticky;top:0;z-index:1}#rail button{background:#ffffff20;color:white;border:0;border-radius:12px;padding:9px 14px}
+.trainOpen{width:100%;text-align:left;border:none;border-radius:14px;margin:12px 0;font-size:16px;line-height:1.6}.trainOpen small{display:block;font-size:13px;color:#d5eef7}
+#rail section{padding:16px}#rail h3{font-size:18px;margin:16px 0 6px;color:#163f5c}#rail p{margin:6px 0}#rail small{font-size:13px;color:#48667d}
+#rail .ticket{padding:14px;border-radius:14px;background:#dfedf6}#rail .ticket b{display:block;font-size:24px;letter-spacing:.03em}
+#rail ol{padding:0;margin:10px 0 12px 15px;border-left:2px solid #9dc3d5;list-style:none}#rail li{position:relative;padding:0 0 14px 24px}#rail li:last-child{padding-bottom:0}
+#rail li i{position:absolute;left:-16px;background:#246981;color:white;text-align:center;border-radius:50%;width:30px;line-height:30px;font:normal bold 18px/30px system-ui}
+#rail blockquote{margin:10px 0;padding:12px 14px;border-left:4px solid #b96942;background:#fff0e3;color:#663823;font-size:18px;line-height:1.4}
+#rail summary{font-weight:bold;cursor:pointer;padding:12px 0}#rail table{width:100%;text-align:center;border-collapse:collapse;font-variant-numeric:tabular-nums}#rail td,#rail th{padding:6px;border-bottom:1px solid #d9e6ee}#rail .target{background:#d4eee9;font-weight:bold}#rail a{display:inline-block;padding:7px 4px;color:#16587c;text-decoration:underline}
+</style>
+<dialog id="rail" style="box-sizing:border-box" aria-label="机场小火车进城指南"><form method="dialog"><strong>1 月 1 日 · 机场小火车</strong><button>关闭</button></form>
+<section>
+<div class="ticket">VVO 机场 → 海参崴火车站<b>09:40 → 10:32</b>首选 7205 次 · 直达 52 分钟<br>错过就坐 7207 次 · 10:40 → 11:32</div>
+<p>按 08:00 落地计划，建议 09:20 前到售票处。08:41 那班只在已办完入境、取好行李且时间充足时考虑。</p>
+<small>均为当地时间。2026 年 12 月 22 日核对机场公布的常规表，元旦班次和票价以现场为准。</small>
+<details><summary>查看机场出发的全部 10 班车</summary><table><thead><tr><th>车次</th><th>机场发车</th><th>市区到达</th></tr></thead><tbody><tr><td>7201</td><td>07:40</td><td>08:38</td></tr><tr><td>7203</td><td>08:41</td><td>09:33</td></tr><tr class="target"><td>7205</td><td>09:40</td><td>10:32</td></tr><tr><td>7207</td><td>10:40</td><td>11:32</td></tr><tr><td>7209</td><td>11:28</td><td>12:20</td></tr><tr><td>7211</td><td>12:30</td><td>13:22</td></tr><tr><td>7213</td><td>14:05</td><td>14:57</td></tr><tr><td>7215</td><td>15:42</td><td>16:34</td></tr><tr><td>7217</td><td>17:48</td><td>18:40</td></tr><tr><td>7219</td><td>18:48</td><td>19:40</td></tr></tbody></table></details>
+<h3>从取行李到站台</h3>
+<ol><li><i>→</i><b>进到达大厅，右转走到底</b><br>办完入境、取行李、过海关后，留在航站楼内找火车图标或 Электропоезд。没带卢布先在大厅换少量现金。</li>
+<li><i>↑</i><b>过铁路方向的安检，再上楼</b><br>沿火车指示牌往前走。找不到路就出示这句俄语。<br>Где поезд до Владивостока?</li>
+<li><i>←</i><b>上楼走到底，左转找 Касса</b><br>在人工售票窗口用卢布现金买 4 张普通单程票。拿大钞也直接去窗口。</li>
+<li><i>4</i><b>看屏幕找 Владивосток</b><br>核对发车时间和站台，按票面车厢上车。普通票未标座号就找空位，留票备查直到出站。</li></ol>
+<small>按小红书笔记 P2–P6 整理的方向示意，现场以火车标识为准。</small>
+<h3>给售票员看这句</h3>
+<blockquote lang="ru">Четыре взрослых билета до Владивостока в одну сторону, в обычный вагон, пожалуйста. Оплата наличными.</blockquote>
+<p>到海参崴，4 张成人单程普通车厢票，付现金。</p>
+<b>每人 ₽185（约 ¥15）<br>四人 ₽740（约 ¥60）</b>
+<p><small>按攻略汇率 ¥1 ≈ ₽12.4 换算。建议备 ₽1,000（约 ¥81）小面额现金。舒适车厢另计。</small></p>
+<h3>坐到终点，再去赤道酒店</h3>
+<p>7205 次沿线示意</p><div class="ticket">Кневичи 机场 → Артём → Угольная → Вторая Речка → Моргородок → Первая Речка → <strong>Владивосток 海参崴站</strong></div>
+<p>过了 Первая Речка，在终点 Владивосток 下车。跟 Выход 出站，四人带箱子建议叫车，确认后备箱能放下。给司机看酒店地址。</p>
+<blockquote lang="ru">Отель «Экватор», ул. Набережная, 20</blockquote>
+<p>若坐 10:40 那班，先到酒店寄存，再去中央广场吃午餐，缩短广场停留时间。</p>
+<a href="https://yandex.com/maps/?rtext=43.111392,131.881022~43.115387,131.876771&amp;rtt=auto" target="_blank" rel="noopener">车站到酒店路线 ↗</a><br>
+<a href="https://aerovlad.ru/ru/transport/trains" target="_blank" rel="noopener">机场官网时刻与票价 ↗</a> · <a href="https://xhslink.com/o/A6n4fwwFda3" target="_blank" rel="noopener">小红书实拍 ↗</a><br>
+铁路咨询 <a href="tel:+74232245431">+7 423 224-54-31</a>
+</section></dialog><script>
+function openTrain(){let box=document.getElementById('rail');box.showModal();box.scrollTop=0}
+if(location.hash==='#train')openTrain()
+</script></body></html>
