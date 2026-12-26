@@ -290,7 +290,7 @@ body{background:#e9f0f6;color:var(--ink)}
 .giftShop b{display:block;font-size:17px;color:#183f57}.giftShop small,.giftShop a{color:#943b55;font-weight:650}.giftShop p{margin:8px 0}.giftShop.active{border:2px solid #a84160;background:#fff8fa}
 #side .giftShop{margin:10px 0}.giftShop .action-btn{margin:8px 12px 0 0}#giftAir{background:#973b5b;color:white}
 @media(max-width:600px){#toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#toolbar button{padding:7px 0;font-size:12px;min-width:0}#toolbar .muted{display:none}.guide-nav button{font-size:clamp(10px,2.85vw,12px)}}
-</style></head><body>
+body:has(#giftAir:not([hidden])) .maptools{top:auto;bottom:49px;flex-direction:row;display:flex;gap:4px;right:6px}body:has(#giftAir:not([hidden])) .maptools button{width:32px;height:32px}#giftGrid .giftShop{scroll-margin-top:12px}</style></head><body>
 <header><div><div class="sub">VLADIVOSTOK · WINTER 2027</div><h1>海参崴元旦旅行</h1><div class="sub">1月1日–3日 · 4人 · 赤道酒店出发</div></div><svg class="winter-art" viewBox="0 0 520 112" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#a1c7d7" stop-opacity=".65"/><stop offset="1" stop-color="#52768d" stop-opacity=".15"/></linearGradient></defs>
 <path d="M0 103 74 72 111 80 183 36 210 56 253 24 306 67 355 43 412 73 463 45 520 69V112H0Z" fill="url(#ridge)"/>
@@ -395,8 +395,8 @@ body{background:#e9f0f6;color:var(--ink)}
  <p class="prep-note">参考 <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html" target="_blank" rel="noopener">CDC 寒冷环境分层穿衣建议 ↗</a>。衣物保暖性能与风寒不同，出发前试穿。</p>
 </section>
 <section class="app-page" id="giftsView" hidden>
-<div class="giftIntro"><small>VLADIVOSTOK　/　01 — 03 JAN</small><h2>把海参崴带回家</h2>只逛一处就选谢苗诺夫商场。想淘手作，1 月 2 日周六在市中心时顺路看看，冬季和元旦假期不保证出摊。<p>1 月 3 日逛完百万街区可去商场，再到 5 分超市买巧克力。回酒店前给行李留点空间。</p><button class="action-btn" onclick="giftMap()">看商店地图</button>　<a href="https://xhslink.com/o/9Nfd03qEjCB" target="_blank" rel="noopener">小红书原帖 ↗</a></div>
-<p class="muted">据 🍂拂晓的风 2024 年 9 月笔记整理 · 价格为当时参考，节日营业请出发前确认。</p><div id="giftGrid"></div></section>
+<div class="giftIntro"><small>VLADIVOSTOK　/　01 — 03 JAN</small><h2>把海参崴带回家</h2>想买手作先到 Первый этаж，再走到谢苗诺夫商场，一起挑帆船冰箱贴和套娃。想淘手作，1 月 2 日周六在市中心时顺路看看，冬季和元旦假期不保证出摊。<p>1 月 3 日可从百万街区逛到这两处，再到 5 分超市买巧克力，最后去体育港散步。回酒店前给行李留点空间。</p><button class="action-btn" onclick="giftMap()">看商店地图</button>　<a href="https://xhslink.com/o/9Nfd03qEjCB" target="_blank" rel="noopener">伴手礼指北 ↗</a>　<a href="https://xhslink.com/o/AJ8TFuwOUFo" target="_blank" rel="noopener">纪念品四选 ↗</a></div>
+<p class="muted">据小红书「🍂拂晓的风」与「-全冰去水」两篇笔记整理 · 价格为当时参考，节日营业请出发前确认。</p><div id="giftGrid"></div></section>
 <section class="app-page" id="guideView" aria-label="旅游攻略" hidden>
  <div class="page-heading"><span class="page-kicker">TRAVEL GUIDE</span><h2>景点与旅行攻略</h2><p>先看怎么玩，再打开地图查看位置</p></div>
  <div id="guideDays" class="guide-days"></div><div id="attractionList" class="attraction-list"></div>
@@ -1076,7 +1076,7 @@ foodPins=function(){
  }
  return labels;
 };
-fitDay=function(){if(giftMode){fit(gifts.slice(0,4));return}
+fitDay=function(){if(giftMode){fit([...gifts.slice(0,4),gifts[6]]);return}
  if(allRoutes){fit(days.flatMap(d=>d.ids).filter(id=>id!=='airport'&&id!=='cape').map(get));return}
  fit(routePointIds().map(get));
 };
@@ -1168,39 +1168,42 @@ if(location.hash==='#train')openTrain()
 ['周六集市','Pizzaiolo 门前街道','Пиццаиоло · Светланская, 9',43.116705,131.881285,'碰运气 · P8–10','找灯塔、海豚胸针、彩绘贝壳和手绘玻璃瓶。定位是披萨店，到了先看门前有没有摊位，没开就去谢苗诺夫商场。'],
 ['5 分超市','Пятёрочка','Светланская, 11',43.116522,131.882236,'零食 · 顺路分店','找芭蕾舞包装的 75% 黑巧，原帖约 ₽170（约 ¥14）。作者没指定分店，这家离披萨店近，库存和现价以货架为准。'],
 ['谢苗诺夫商场','Semyonovsky Passage','Семёновский пассаж · Океанский проспект, 11',43.117775,131.885981,'优先逛 · P11–14','作者在评论里确认小帆船冰箱贴是在这里买的。还可以找集市同类小物，适合天气冷或没碰上摆摊时逛。'],
-['Vladgifts','中央广场教堂旁','Владгифтс · Корабельная набережная, 1А',43.114508,131.885827,'顺路看看','第一天到中央广场时可以顺便看传统纪念品。作者觉得款式比较常见，时间紧就跳过。'],
+['Vladgifts','中央广场教堂旁','Владгифтс · Корабельная набережная, 1А',43.114508,131.885827,'顺路看看','第一天逛中央广场时顺路进。按第二篇笔记，1 楼食品和个护，2 楼冰箱贴和纪念 T 恤，3 楼首饰和玛瑙。适合集中补买，想挑手作先去 7 号店。'],
 ['Kalina Mall','卡利纳购物中心','Калина Молл · Калинина, 8',43.102622,131.917501,'食品 · 需过金角湾','到负一层超市找蜂蜜和密封袋装杏干。从市中心建议打车，第二天过桥后有空再去，买完大件再回酒店。'],
-['机场免税店','VVO 国际出发区','Международный аэропорт Владивосток',43.399,132.148,'返程补买 · P16–17','想送礼盒装酒可在返程候机时看。先确认登机口和登机时间，再比较价格。导航只到航站楼，店铺跟随 Duty Free 标识。']
+['机场免税店','VVO 国际出发区','Международный аэропорт Владивосток',43.399,132.148,'返程补买 · P16–17','想送礼盒装酒可在返程候机时看。先确认登机口和登机时间，再比较价格。导航只到航站楼，店铺跟随 Duty Free 标识。'],
+['一楼手作店','Первый этаж','ул. Адмирала Фокина, 25',43.117079,131.885505,'纪念品四选 · 首推','找 Артэтаж 当代艺术中心。先看海鸥摆件、手作冰箱贴和手刻杯，再挑画作与胸针。常规营业 11:00–20:00，假期先确认。'],
+['俄罗斯套娃店','Русская Горница','Океанский проспект, 11 · 1 этаж, бутик 9',43.117775,131.885981,'纪念品四选 · 与 3 号同楼','按广场旁的描述选谢苗诺夫商场分店。沿广场旁的坡往上走，从侧面小路绕到楼后找入口，进一楼找 9 号铺。套娃选择多，先比价。作者回复说皮盒和镜子在店内最里面。'],
+['海边周末摊','体育港海滨 · 参考区域','Спортивная набережная',43.119,131.872,'纪念品四选 · 非固定摊位','原帖只写了海边，地图借用第三天体育港散步点，未确认摊位就在这里。遇到摊位可问能否议价，找背面有二维码、扫码能看动画的冰箱贴。冬季不保证出摊，不建议专程跑。']
 ].map(([n,title,ru,lat,lon,tag,desc],i)=>({n,title,ru,lat,lon,tag,desc,i,point:[lat,lon]}))
 function giftCard(p,map=false){
  let i=p.i,link='https://yandex.com/maps/?pt='+p.lon+','+p.lat+',pm2rdm&z=17'
- return '<article class="giftShop '+(map&&i===giftIndex?'active':'')+'"><small>0'+(i+1)+'　'+p.tag+'</small><b>'+p.n+'</b>'+p.title+'<div class="muted">'+p.ru+'</div><p>'+p.desc+'</p>'+(map&&i!==5?'<div class="muted">'+nearestLabel(p)+'</div>':'')+'<button class="action-btn" onclick="'+(map?'pickGift':'giftMap')+'('+i+')">'+(i===5?'机场提示':'地图定位')+'</button><a href="'+link+'" target="_blank" rel="noopener">Yandex '+(i===5?'航站楼':'地图')+' ↗</a></article>'
+ return '<article class="giftShop '+(map&&i===giftIndex?'active':'')+'"><small>0'+(i+1)+'　'+p.tag+'</small><b>'+p.n+'</b>'+p.title+'<div class="muted">'+p.ru+'</div><p>'+p.desc+'</p>'+(map&&i!==5&&i!==8?'<div class="muted">'+nearestLabel(p)+'</div>':'')+'<button class="action-btn" onclick="'+(map?'pickGift':'giftMap')+'('+i+')">'+(i===5?'机场提示':i===8?'查看参考区域':'地图定位')+'</button><a href="'+link+'" target="_blank" rel="noopener">Yandex '+(i===5?'航站楼':i===8?'海滨区域':'地图')+' ↗</a></article>'
 }
 function giftMap(i=-1){
  setGuideView('map');giftMode=true;showFood=foodMode=allRoutes=false;selected='hotel';toolbar();pickGift(i)
 }
 function pickGift(i){
  giftIndex=i
- if(i<0||i===5)fitDay();else {let p=gifts[i];center=[p.lat,p.lon];scale=.58;renderMap()}
+ if(i<0||i===5)fitDay();else {let p=gifts[i];center=[p.lat,p.lon];scale=i===8?.4:.68;renderMap()}
  renderSide()
  if(innerWidth<=850)document.getElementById('toolbar').scrollIntoView({block:'start'})
 }
 function giftList(side){
- let ordered=gifts.slice();if(giftIndex>=0)ordered.unshift(...ordered.splice(giftIndex,1))
- side.innerHTML='<div class="eyebrow">SHOPPING · '+days[day].name+' 路线</div><h2>伴手礼商店</h2><button class="action-btn" onclick="pickGift(-1)">市区四店</button> <button class="action-btn" onclick="pickGift(4)">对岸商场</button> <button class="action-btn" onclick="setGuideView(&quot;gifts&quot;)">伴手礼攻略</button>'+ordered.map(p=>giftCard(p,true)).join('')
+ let ordered=gifts.slice();if(giftIndex>=0){let first=[giftIndex];if(giftIndex===2||giftIndex===7)first.push(9-giftIndex);ordered=first.map(i=>gifts[i]).concat(gifts.filter(p=>!first.includes(p.i)))}
+ side.innerHTML='<div class="eyebrow">SHOPPING · '+days[day].name+' 路线</div><h2>伴手礼商店</h2><button class="action-btn" onclick="pickGift(-1)">市中心</button> <button class="action-btn" onclick="pickGift(4)">对岸商场</button> <button class="action-btn" onclick="pickGift(8)">海边摊</button> <button class="action-btn" onclick="setGuideView(&quot;gifts&quot;)">伴手礼攻略</button>'+ordered.map(p=>giftCard(p,true)).join('')
  side.scrollTop=0
 }
 function giftPins(items){
  let pins=[]
- for(let p of gifts.slice(0,5)){
- let [x,y]=xy(p.lat,p.lon),chosen=giftIndex===p.i,action=()=>pickGift(p.i)
+ for(let p of [...gifts.slice(0,5),gifts[6],gifts[8]]){if(p.i===2)p={...p,n:'商场与套娃店'};
+ let [x,y]=xy(p.lat,p.lon),chosen=giftIndex===p.i||p.i===2&&giftIndex===7,action=()=>pickGift(p.i===2&&giftIndex===2?7:p.i)
  if(x<4||y<4||x>size()[0]-4||y>size()[1]-4)continue
- pin(p,'#9d395b',String(p.i+1),false,action)
+ pin(p,'#9d395b',p.i===2?'3/8':String(p.i+1),false,action)
  pins.push({x,y,p,chosen,color:'#9d395b',action})
  }
- drawPlaceLabels(pins.concat(items.map(v=>({...v,food:true,chosen:false}))))
+ drawPlaceLabels(pins.concat(items.filter(v=>v.p.id!=="sport").map(v=>({...v,food:true,chosen:false}))))
 }
-document.getElementById('giftGrid').innerHTML=gifts.map(p=>giftCard(p)).join('')
+document.getElementById('giftGrid').innerHTML=[6,2,7,3,0,8,1,4,5].map(i=>giftCard(gifts[i])).join('')
 if(location.hash==='#gifts')setGuideView('gifts')
 if(location.hash==='#shops')giftMap()
 </script></body></html>
